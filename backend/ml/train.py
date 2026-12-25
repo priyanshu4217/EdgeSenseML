@@ -11,6 +11,7 @@ import platform
 
 import numpy as np
 import sklearn
+from sklearn.base import clone
 from sklearn.model_selection import RepeatedStratifiedKFold
 
 from ml import plots
@@ -29,6 +30,8 @@ def compare(train, options=None):
     for family, settings, model in options or candidates():
         validation = cross_validate(model, train.X, train.y, folds)
         thresholds = pick_thresholds(validation.y, validation.scores)
+        # A fresh copy, fitted once: fitting the same object again changes the saved bytes, though not the model.
+        fitted = clone(model).fit(train.X, train.y)
         ap = validation.average_precision
         rows.append({
             "family": family,
@@ -36,12 +39,12 @@ def compare(train, options=None):
             "average_precision": round(float(ap.mean()), 4),
             # Divided by the folds of one round, not by all 15: the repeats reuse the same records.
             "standard_error": round(float(ap.std(ddof=1) / np.sqrt(FOLDS)), 4),
-            "size_kb": round(len(pickle.dumps(model.fit(train.X, train.y))) / 1024, 1),
+            "size_kb": round(len(pickle.dumps(fitted)) / 1024, 1),
             "thresholds": thresholds,
             "at_high": shares(validation, thresholds["high"]),
             "at_elevated": shares(validation, thresholds["elevated"]),
             "bands": bands(validation, thresholds),
-            "model": model,
+            "model": fitted,
             "validation": validation,
         })
         print(f"{family:20s} {rows[-1]['average_precision']:.4f}  {rows[-1]['size_kb']:8.1f} KB  {settings}", flush=True)
@@ -103,9 +106,7 @@ def final_test(test, model, thresholds, baseline):
 def develop(train, options=None):
     """Everything that is decided: model, settings and thresholds. Gets the training data only."""
     rows = compare(train, options)
-    chosen = choose(rows)
-    chosen["model"].fit(train.X, train.y)
-    return rows, chosen
+    return rows, choose(rows)
 
 
 def one_per_family(rows, plain, chosen):

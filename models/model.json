@@ -1,6 +1,6 @@
 {
-  "version": "gradient-boosting-a6a80cb4",
-  "sha256": "a6a80cb405ff5ef02c0337d8994c2c94f2224d0ab5fa5ec965a440829aac4e39",
+  "version": "gradient-boosting-7d2fa52f",
+  "sha256": "7d2fa52fd5a099e46bec318981e599723c546bcb50b8be2c301f25e333bd424e",
   "family": "Gradient boosting",
   "settings": {
     "derived": true,
@@ -272,5 +272,297 @@
       "chosen": true
     }
   ],
-  "test": null
+  "test": {
+    "records": 2000,
+    "failures": 68,
+    "always_normal_accuracy": 0.966,
+    "at_high": {
+      "precision": 0.946,
+      "precision_95": [
+        0.854,
+        0.982
+      ],
+      "recall": 0.779,
+      "recall_95": [
+        0.667,
+        0.862
+      ],
+      "f1": 0.855,
+      "accuracy": 0.991,
+      "true_positives": 53,
+      "false_positives": 3,
+      "false_negatives": 15,
+      "true_negatives": 1929
+    },
+    "at_elevated": {
+      "precision": 0.222,
+      "precision_95": [
+        0.178,
+        0.274
+      ],
+      "recall": 0.941,
+      "recall_95": [
+        0.858,
+        0.977
+      ],
+      "f1": 0.36,
+      "accuracy": 0.886,
+      "true_positives": 64,
+      "false_positives": 224,
+      "false_negatives": 4,
+      "true_negatives": 1708
+    },
+    "baseline_at_high": {
+      "precision": 0.214,
+      "precision_95": [
+        0.134,
+        0.324
+      ],
+      "recall": 0.221,
+      "recall_95": [
+        0.138,
+        0.333
+      ],
+      "f1": 0.217,
+      "accuracy": 0.946,
+      "true_positives": 15,
+      "false_positives": 55,
+      "false_negatives": 53,
+      "true_negatives": 1877
+    },
+    "found_by_failure_mode": {
+      "TWF": {
+        "failures": 10,
+        "high": 2,
+        "elevated": 7
+      },
+      "HDF": {
+        "failures": 29,
+        "high": 26,
+        "elevated": 29
+      },
+      "PWF": {
+        "failures": 13,
+        "high": 13,
+        "elevated": 13
+      },
+      "OSF": {
+        "failures": 16,
+        "high": 14,
+        "elevated": 16
+      },
+      "RNF": {
+        "failures": 0,
+        "high": 0,
+        "elevated": 0
+      },
+      "none given": {
+        "failures": 2,
+        "high": 0,
+        "elevated": 1
+      }
+    },
+    "missed": [
+      {
+        "UDI": 9175,
+        "air_temperature_k": 297.8,
+        "process_temperature_k": 308.9,
+        "rotational_speed_rpm": 1871,
+        "torque_nm": 25.6,
+        "tool_wear_min": 200,
+        "score": 0.0059,
+        "failure": 1,
+        "modes": "TWF"
+      },
+      {
+        "UDI": 3807,
+        "air_temperature_k": 302.3,
+        "process_temperature_k": 310.9,
+        "rotational_speed_rpm": 1360,
+        "torque_nm": 44.0,
+        "tool_wear_min": 67,
+        "score": 0.2441,
+        "failure": 1,
+        "modes": "HDF"
+      },
+      {
+        "UDI": 2672,
+        "air_temperature_k": 299.7,
+        "process_temperature_k": 309.3,
+        "rotational_speed_rpm": 1399,
+        "torque_nm": 41.9,
+        "tool_wear_min": 221,
+        "score": 0.044,
+        "failure": 1,
+        "modes": "TWF"
+      },
+      {
+        "UDI": 3696,
+        "air_temperature_k": 302.2,
+        "process_temperature_k": 311.3,
+        "rotational_speed_rpm": 1530,
+        "torque_nm": 37.3,
+        "tool_wear_min": 207,
+        "score": 0.0331,
+        "failure": 1,
+        "modes": "TWF"
+      },
+      {
+        "UDI": 1086,
+        "air_temperature_k": 297.0,
+        "process_temperature_k": 307.8,
+        "rotational_speed_rpm": 1385,
+        "torque_nm": 56.4,
+        "tool_wear_min": 202,
+        "score": 0.2874,
+        "failure": 1,
+        "modes": "OSF"
+      },
+      {
+        "UDI": 243,
+        "air_temperature_k": 298.0,
+        "process_temperature_k": 308.2,
+        "rotational_speed_rpm": 1348,
+        "torque_nm": 58.8,
+        "tool_wear_min": 202,
+        "score": 0.4251,
+        "failure": 1,
+        "modes": "OSF"
+      },
+      {
+        "UDI": 7088,
+        "air_temperature_k": 300.6,
+        "process_temperature_k": 310.3,
+        "rotational_speed_rpm": 1648,
+        "torque_nm": 30.5,
+        "tool_wear_min": 217,
+        "score": 0.0443,
+        "failure": 1,
+        "modes": "TWF"
+      },
+      {
+        "UDI": 2942,
+        "air_temperature_k": 300.7,
+        "process_temperature_k": 309.6,
+        "rotational_speed_rpm": 1996,
+        "torque_nm": 19.8,
+        "tool_wear_min": 203,
+        "score": 0.0112,
+        "failure": 1,
+        "modes": "TWF"
+      },
+      {
+        "UDI": 9016,
+        "air_temperature_k": 297.2,
+        "process_temperature_k": 308.1,
+        "rotational_speed_rpm": 1431,
+        "torque_nm": 49.7,
+        "tool_wear_min": 210,
+        "score": 0.0351,
+        "failure": 1,
+        "modes": "none"
+      },
+      {
+        "UDI": 4079,
+        "air_temperature_k": 302.1,
+        "process_temperature_k": 310.7,
+        "rotational_speed_rpm": 1294,
+        "torque_nm": 62.4,
+        "tool_wear_min": 101,
+        "score": 0.3325,
+        "failure": 1,
+        "modes": "HDF"
+      },
+      {
+        "UDI": 4779,
+        "air_temperature_k": 303.6,
+        "process_temperature_k": 312.2,
+        "rotational_speed_rpm": 1371,
+        "torque_nm": 54.6,
+        "tool_wear_min": 112,
+        "score": 0.2441,
+        "failure": 1,
+        "modes": "HDF"
+      },
+      {
+        "UDI": 7850,
+        "air_temperature_k": 300.3,
+        "process_temperature_k": 311.7,
+        "rotational_speed_rpm": 1374,
+        "torque_nm": 47.9,
+        "tool_wear_min": 222,
+        "score": 0.0823,
+        "failure": 1,
+        "modes": "TWF"
+      },
+      {
+        "UDI": 8507,
+        "air_temperature_k": 298.4,
+        "process_temperature_k": 309.6,
+        "rotational_speed_rpm": 1710,
+        "torque_nm": 27.3,
+        "tool_wear_min": 163,
+        "score": 0.0059,
+        "failure": 1,
+        "modes": "none"
+      },
+      {
+        "UDI": 1997,
+        "air_temperature_k": 298.4,
+        "process_temperature_k": 308.0,
+        "rotational_speed_rpm": 1416,
+        "torque_nm": 38.2,
+        "tool_wear_min": 198,
+        "score": 0.0059,
+        "failure": 1,
+        "modes": "TWF"
+      },
+      {
+        "UDI": 4035,
+        "air_temperature_k": 302.0,
+        "process_temperature_k": 310.8,
+        "rotational_speed_rpm": 1615,
+        "torque_nm": 29.0,
+        "tool_wear_min": 235,
+        "score": 0.0845,
+        "failure": 1,
+        "modes": "TWF"
+      }
+    ],
+    "false_alarms": [
+      {
+        "UDI": 3857,
+        "air_temperature_k": 302.4,
+        "process_temperature_k": 311.2,
+        "rotational_speed_rpm": 1330,
+        "torque_nm": 58.6,
+        "tool_wear_min": 201,
+        "score": 0.5346,
+        "failure": 0,
+        "modes": "none"
+      },
+      {
+        "UDI": 8026,
+        "air_temperature_k": 300.8,
+        "process_temperature_k": 312.0,
+        "rotational_speed_rpm": 1422,
+        "torque_nm": 50.7,
+        "tool_wear_min": 219,
+        "score": 0.8269,
+        "failure": 0,
+        "modes": "none"
+      },
+      {
+        "UDI": 5989,
+        "air_temperature_k": 300.7,
+        "process_temperature_k": 310.8,
+        "rotational_speed_rpm": 1296,
+        "torque_nm": 58.2,
+        "tool_wear_min": 204,
+        "score": 0.6694,
+        "failure": 0,
+        "modes": "none"
+      }
+    ]
+  }
 }
