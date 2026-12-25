@@ -1,5 +1,7 @@
 # EdgeSense ML
 
+[![CI](https://github.com/priyanshu4217/EdgeSenseML/actions/workflows/ci.yml/badge.svg)](https://github.com/priyanshu4217/EdgeSenseML/actions/workflows/ci.yml)
+
 Takes measurements of a milling machine (temperatures, speed, torque, tool wear), estimates how risky they look, and
 shows the result on a live dashboard. Built to be honest about its data: which columns give the answer away, what the
 test proves, and what every single wrong prediction has in common.
@@ -54,19 +56,21 @@ curl -H "Content-Type: application/json" http://localhost:8092/api/predictions -
 ## How it works
 
 ```mermaid
-flowchart LR
+flowchart TB
   subgraph training [Training, on request]
     CSV[(AI4I 2020 dataset)] --> Split[Random split]
-    Split -->|8,000 records| Compare[Compare models,<br/>choose, set thresholds]
-    Compare --> File[model.pkl and<br/>model.json]
-    Split -->|2,000 records, once| Test[Final test]
-    File --> Test
+    Split -->|8,000 records| Compare[Compare models, choose, set thresholds]
+    Compare --> File[model.pkl and model.json]
+    File --> Test[Final test]
+    Split -->|2,000 records, once| Test
   end
-  Sim[Simulated machines] --> Web
-  User([Browser]) --> Web[nginx and<br/>React dashboard]
-  Web --> API[Flask API]
-  File -->|checksum and library<br/>version verified| API
-  API -->|every prediction with<br/>its model version| DB[(PostgreSQL)]
+  subgraph app [Application]
+    Sim[Simulated machines] --> Web[nginx and React dashboard]
+    User([Browser]) --> Web
+    Web --> API[Flask API]
+    API -->|every prediction with its model version| DB[(PostgreSQL)]
+  end
+  File -->|checksum and library version verified| API
 ```
 
 | Problem | Approach | Code |
@@ -227,6 +231,9 @@ medians. This compares the models. It says nothing about a particular device, an
 picking the measurements by name, keeping the failure columns out of the training data and out of the feature list,
 refusing unknown fields, setting thresholds without the test data, verifying the model file, and marking unusual values.
 Tests failed each time.
+
+[GitHub Actions](.github/workflows/ci.yml) runs the tests on every push to `main`. It also starts the whole app from
+nothing, lets the simulator send readings and uploads a file. It does not repeat the training.
 
 Everything was also run from a fresh copy of this repository, without stored data or images. Building took 1 minute with
 the base images already downloaded, starting 13 seconds.
