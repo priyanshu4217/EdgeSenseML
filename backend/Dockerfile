@@ -1,6 +1,7 @@
 # Built from the top folder. Training and serving share one Python and one set of library versions, because a saved
-# scikit-learn model is only safe to load with the versions that wrote it.
-FROM python:3.14-slim AS base
+# scikit-learn model is only safe to load with the versions that wrote it. The exact Python version is part of
+# models/model.json, so another one would show up as a difference after training.
+FROM python:3.14.11-slim AS base
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
 WORKDIR /app/backend
 COPY backend/requirements.txt .

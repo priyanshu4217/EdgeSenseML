@@ -1,6 +1,6 @@
 """Three experiments on the training data that say how far the results can be trusted.
 
-1. Leave out the only hot period: what a random split hides.
+1. Leave out the only hot period, or most of it: what a random split hides.
 2. Give the model the columns that reveal the label: why they are excluded.
 3. Give the model the product type: what the five measurements leave out.
 """
@@ -19,6 +19,10 @@ from ml.train import FOLDS, REPEATS, SEED, write_json
 
 # Row numbers. The rows are in the order of the simulated process, and all heat failures lie in this stretch.
 HOT_PERIOD = (3001, 5000)
+# Leaving out this stretch instead keeps five heat failures in the training data. With so few, chance matters, so the
+# models are trained with several random seeds.
+MOST_OF_IT = (4001, 6000)
+SEEDS = range(8)
 
 
 def documented_rules(raw):
@@ -49,16 +53,26 @@ def main():
     models = {(family, json.dumps(settings)): model for family, settings, model in candidates()}
 
     row_number = train.X.index.to_numpy()
-    hot = (row_number >= HOT_PERIOD[0]) & (row_number <= HOT_PERIOD[1])
-    without_hot_period = [(np.flatnonzero(~hot), np.flatnonzero(hot))]
+
+    def without(first, last):
+        held_out = (row_number >= first) & (row_number <= last)
+        return [(np.flatnonzero(~held_out), np.flatnonzero(held_out))]
+
     random_folds = list(RepeatedStratifiedKFold(n_splits=FOLDS, n_repeats=REPEATS, random_state=SEED).split(train.X, train.y))
+    fit, _ = without(*MOST_OF_IT)[0]
     hot_period = []
     for row in (row for row in card["validation"] if row["family"] in ("Gradient boosting", "Random forest")):
-        model = models[row["family"], json.dumps(row["settings"])]
+        model, high = models[row["family"], json.dumps(row["settings"])], row["thresholds"]["high"]
+        few = [heat_failures_found(clone(model).set_params(model__random_state=seed), train, high, without(*MOST_OF_IT))
+               for seed in SEEDS]
         hot_period.append({
             "family": row["family"], "settings": row["settings"],
-            "heat_failures_found_random_folds": heat_failures_found(model, train, row["thresholds"]["high"], random_folds),
-            "heat_failures_found_without_hot_period": heat_failures_found(model, train, row["thresholds"]["high"], without_hot_period),
+            "heat_failures_found": {
+                "random folds": heat_failures_found(model, train, high, random_folds),
+                "trained without the hot period": heat_failures_found(model, train, high, without(*HOT_PERIOD)),
+                "trained with five heat failures": {
+                    "median": round(float(np.median(few)), 3), "lowest": min(few), "highest": max(few)},
+            },
         })
 
     chosen = models[card["family"], json.dumps(card["settings"])]
@@ -73,6 +87,7 @@ def main():
     rules = documented_rules(raw_train)
     result = {
         "hot_period_rows": HOT_PERIOD,
+        "heat_failures_left_in_the_third_case": int(train.modes["HDF"].iloc[fit].sum()),
         "heat_failures_in_training_data": int(train.modes["HDF"].sum()),
         "hot_period": hot_period,
         "average_precision": {

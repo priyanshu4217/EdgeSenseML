@@ -23,11 +23,11 @@ from ml.features import FAILURE_MODES, FEATURES
 FOLDS, REPEATS, SEED = 5, 3, 42
 
 
-def compare(train, options=None):
+def compare(train):
     """Scores every candidate on the same folds of the training data."""
     folds = list(RepeatedStratifiedKFold(n_splits=FOLDS, n_repeats=REPEATS, random_state=SEED).split(train.X, train.y))
     rows = []
-    for family, settings, model in options or candidates():
+    for family, settings, model in candidates():
         validation = cross_validate(model, train.X, train.y, folds)
         thresholds = pick_thresholds(validation.y, validation.scores)
         # A fresh copy, fitted once: fitting the same object again changes the saved bytes, though not the model.
@@ -103,9 +103,9 @@ def final_test(test, model, thresholds, baseline):
     }
 
 
-def develop(train, options=None):
+def develop(train):
     """Everything that is decided: model, settings and thresholds. Gets the training data only."""
-    rows = compare(train, options)
+    rows = compare(train)
     return rows, choose(rows)
 
 

@@ -3,6 +3,7 @@
     3001,
     5000
   ],
+  "heat_failures_left_in_the_third_case": 5,
   "heat_failures_in_training_data": 86,
   "hot_period": [
     {
@@ -12,8 +13,15 @@
         "trees": 300,
         "max_features": "all"
       },
-      "heat_failures_found_random_folds": 0.953,
-      "heat_failures_found_without_hot_period": 0.093
+      "heat_failures_found": {
+        "random folds": 0.953,
+        "trained without the hot period": 0.093,
+        "trained with five heat failures": {
+          "median": 0.988,
+          "lowest": 0.988,
+          "highest": 1.0
+        }
+      }
     },
     {
       "family": "Gradient boosting",
@@ -22,8 +30,15 @@
         "trees": 100,
         "depth": 2
       },
-      "heat_failures_found_random_folds": 0.926,
-      "heat_failures_found_without_hot_period": 0.081
+      "heat_failures_found": {
+        "random folds": 0.926,
+        "trained without the hot period": 0.081,
+        "trained with five heat failures": {
+          "median": 0.21,
+          "lowest": 0.136,
+          "highest": 0.21
+        }
+      }
     }
   ],
   "average_precision": {

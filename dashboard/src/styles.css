@@ -147,6 +147,12 @@ abbr { text-decoration: none; cursor: help; }
 dl > div { display: grid; grid-template-columns: 6rem minmax(0, 1fr); gap: 0.5rem; padding: 0.4375rem 0; }
 dt { color: var(--ink-2); }
 
+@media (min-width: 1100px) {
+  .trends { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .trend figcaption { display: block; }
+  .trend .figure { display: block; margin-bottom: 0.25rem; }
+}
+
 @media (max-width: 760px) {
   .columns, .field { grid-template-columns: minmax(0, 1fr); }
   .field-problem { grid-column: 1; }
