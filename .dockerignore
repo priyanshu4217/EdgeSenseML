@@ -1,0 +1,7 @@
+# Used by the Python image, which is built from the top folder. The dashboard and the simulator have their own.
+*
+!backend
+!data
+!models
+**/__pycache__
+**/.pytest_cache

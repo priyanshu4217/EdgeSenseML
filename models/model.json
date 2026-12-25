@@ -1,0 +1,276 @@
+{
+  "version": "gradient-boosting-a6a80cb4",
+  "sha256": "a6a80cb405ff5ef02c0337d8994c2c94f2224d0ab5fa5ec965a440829aac4e39",
+  "family": "Gradient boosting",
+  "settings": {
+    "derived": true,
+    "trees": 100,
+    "depth": 2
+  },
+  "features": [
+    "air_temperature_k",
+    "process_temperature_k",
+    "rotational_speed_rpm",
+    "torque_nm",
+    "tool_wear_min"
+  ],
+  "thresholds": {
+    "elevated": 0.024100304791612306,
+    "high": 0.4969866380958292
+  },
+  "bands": {
+    "low": {
+      "share_of_records": 0.9119,
+      "failure_rate": 0.0016
+    },
+    "elevated": {
+      "share_of_records": 0.0588,
+      "failure_rate": 0.0872
+    },
+    "high": {
+      "share_of_records": 0.0293,
+      "failure_rate": 0.9304
+    }
+  },
+  "training": {
+    "dataset": "AI4I 2020 Predictive Maintenance (synthetic)",
+    "dataset_sha256": "dc6630cd9b1f0f853922fad78a1b6436570d3f1ec863f1dd5c4340ac56bc8a8e",
+    "records": 8000,
+    "failures": 271,
+    "ranges": {
+      "air_temperature_k": [
+        295.3,
+        304.5
+      ],
+      "process_temperature_k": [
+        305.7,
+        313.8
+      ],
+      "rotational_speed_rpm": [
+        1168.0,
+        2886.0
+      ],
+      "torque_nm": [
+        3.8,
+        76.6
+      ],
+      "tool_wear_min": [
+        0.0,
+        253.0
+      ]
+    }
+  },
+  "libraries": {
+    "python": "3.14.11",
+    "scikit-learn": "1.10.0",
+    "numpy": "2.5.5"
+  },
+  "validation": [
+    {
+      "family": "Alarm limits",
+      "settings": {
+        "derived": false
+      },
+      "average_precision": 0.2148,
+      "standard_error": 0.0205,
+      "size_kb": 0.5,
+      "thresholds": {
+        "elevated": 1.137877135775558,
+        "high": 2.481657797112311
+      },
+      "at_high": {
+        "precision": 0.234,
+        "recall": 0.277,
+        "f1": 0.254,
+        "accuracy": 0.945
+      },
+      "at_elevated": {
+        "precision": 0.045,
+        "recall": 0.951,
+        "f1": 0.086,
+        "accuracy": 0.318
+      },
+      "bands": {
+        "low": {
+          "share_of_records": 0.2874,
+          "failure_rate": 0.0058
+        },
+        "elevated": {
+          "share_of_records": 0.6726,
+          "failure_rate": 0.0339
+        },
+        "high": {
+          "share_of_records": 0.04,
+          "failure_rate": 0.2341
+        }
+      },
+      "chosen": false
+    },
+    {
+      "family": "Isolation forest",
+      "settings": {
+        "derived": true
+      },
+      "average_precision": 0.3181,
+      "standard_error": 0.0281,
+      "size_kb": 3356.6,
+      "thresholds": {
+        "elevated": 0.45958586273107366,
+        "high": 0.5638056044064041
+      },
+      "at_high": {
+        "precision": 0.322,
+        "recall": 0.39,
+        "f1": 0.353,
+        "accuracy": 0.952
+      },
+      "at_elevated": {
+        "precision": 0.07,
+        "recall": 0.951,
+        "f1": 0.13,
+        "accuracy": 0.571
+      },
+      "bands": {
+        "low": {
+          "share_of_records": 0.5402,
+          "failure_rate": 0.0031
+        },
+        "elevated": {
+          "share_of_records": 0.4188,
+          "failure_rate": 0.0454
+        },
+        "high": {
+          "share_of_records": 0.041,
+          "failure_rate": 0.3225
+        }
+      },
+      "chosen": false
+    },
+    {
+      "family": "Logistic regression",
+      "settings": {
+        "derived": true,
+        "alpha": 1
+      },
+      "average_precision": 0.4908,
+      "standard_error": 0.0235,
+      "size_kb": 1.3,
+      "thresholds": {
+        "elevated": 0.0070812233585491255,
+        "high": 0.23223545054898645
+      },
+      "at_high": {
+        "precision": 0.505,
+        "recall": 0.477,
+        "f1": 0.491,
+        "accuracy": 0.966
+      },
+      "at_elevated": {
+        "precision": 0.066,
+        "recall": 0.951,
+        "f1": 0.123,
+        "accuracy": 0.54
+      },
+      "bands": {
+        "low": {
+          "share_of_records": 0.5093,
+          "failure_rate": 0.0033
+        },
+        "elevated": {
+          "share_of_records": 0.4587,
+          "failure_rate": 0.035
+        },
+        "high": {
+          "share_of_records": 0.032,
+          "failure_rate": 0.5052
+        }
+      },
+      "chosen": false
+    },
+    {
+      "family": "Random forest",
+      "settings": {
+        "derived": true,
+        "trees": 300,
+        "max_features": "all"
+      },
+      "average_precision": 0.8931,
+      "standard_error": 0.0146,
+      "size_kb": 3958.0,
+      "thresholds": {
+        "elevated": 0.01,
+        "high": 0.4478333333333332
+      },
+      "at_high": {
+        "precision": 0.904,
+        "recall": 0.822,
+        "f1": 0.861,
+        "accuracy": 0.991
+      },
+      "at_elevated": {
+        "precision": 0.305,
+        "recall": 0.951,
+        "f1": 0.462,
+        "accuracy": 0.925
+      },
+      "bands": {
+        "low": {
+          "share_of_records": 0.8945,
+          "failure_rate": 0.0019
+        },
+        "elevated": {
+          "share_of_records": 0.0747,
+          "failure_rate": 0.0586
+        },
+        "high": {
+          "share_of_records": 0.0308,
+          "failure_rate": 0.9039
+        }
+      },
+      "chosen": false
+    },
+    {
+      "family": "Gradient boosting",
+      "settings": {
+        "derived": true,
+        "trees": 100,
+        "depth": 2
+      },
+      "average_precision": 0.8812,
+      "standard_error": 0.0163,
+      "size_kb": 112.0,
+      "thresholds": {
+        "elevated": 0.024100304791612306,
+        "high": 0.4969866380958292
+      },
+      "at_high": {
+        "precision": 0.93,
+        "recall": 0.806,
+        "f1": 0.864,
+        "accuracy": 0.991
+      },
+      "at_elevated": {
+        "precision": 0.368,
+        "recall": 0.957,
+        "f1": 0.531,
+        "accuracy": 0.943
+      },
+      "bands": {
+        "low": {
+          "share_of_records": 0.9119,
+          "failure_rate": 0.0016
+        },
+        "elevated": {
+          "share_of_records": 0.0588,
+          "failure_rate": 0.0872
+        },
+        "high": {
+          "share_of_records": 0.0293,
+          "failure_rate": 0.9304
+        }
+      },
+      "chosen": true
+    }
+  ],
+  "test": null
+}

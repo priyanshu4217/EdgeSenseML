@@ -1,0 +1,82 @@
+name: edgesense
+
+x-tools: &tools
+  image: edgesense-tools
+  build: { context: ., dockerfile: backend/Dockerfile, target: tools }
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: edgesense
+      POSTGRES_DB: edgesense
+      # Only containers of this project can reach the database. Set another password if that changes.
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-edgesense}
+    volumes: [postgres-data:/var/lib/postgresql/data]
+    healthcheck:
+      # -h makes it wait for the real server, not the temporary one used while initialising.
+      test: pg_isready -h 127.0.0.1 -U edgesense
+      interval: 2s
+      retries: 30
+
+  api:
+    image: edgesense-api
+    build: { context: ., dockerfile: backend/Dockerfile, target: api }
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql://edgesense:${POSTGRES_PASSWORD:-edgesense}@postgres:5432/edgesense
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:5000/api/health', timeout=2)"]
+      interval: 5s
+      timeout: 4s
+      retries: 20
+    depends_on:
+      postgres: { condition: service_healthy }
+
+  web:
+    image: edgesense-web
+    build: ./dashboard
+    restart: unless-stopped
+    # Reachable from this computer only: there is no sign-in.
+    ports: ["127.0.0.1:${WEB_PORT:-8092}:8080"]
+    depends_on:
+      api: { condition: service_healthy }
+
+  # The services below run only when asked for: docker compose run --rm --build <name>
+
+  # Sends readings of four simulated machines.
+  simulator:
+    image: edgesense-simulator
+    build: ./simulator
+    environment: { API_URL: "http://web:8080" }
+    profiles: [on-request]
+    depends_on:
+      web: { condition: service_started }
+
+  # Repeats the training. Writes models/ and docs/.
+  train:
+    <<: *tools
+    command: python -m ml
+    volumes: [./models:/app/models, ./docs:/app/docs]
+    profiles: [on-request]
+
+  # Measures size, speed and memory on one processor core. Writes docs/results/benchmark.json.
+  benchmark:
+    <<: *tools
+    command: python -m ml.benchmark
+    cpus: 1
+    volumes: [./docs:/app/docs]
+    profiles: [on-request]
+
+  test:
+    <<: *tools
+    command: pytest -q -p no:cacheprovider
+    environment:
+      TEST_DATABASE_URL: postgresql://edgesense:${POSTGRES_PASSWORD:-edgesense}@postgres:5432/edgesense_test
+    profiles: [on-request]
+    depends_on:
+      postgres: { condition: service_healthy }
+
+volumes:
+  postgres-data:

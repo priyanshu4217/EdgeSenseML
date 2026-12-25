@@ -1,0 +1,38 @@
+{
+  "hot_period_rows": [
+    3001,
+    5000
+  ],
+  "heat_failures_in_training_data": 86,
+  "hot_period": [
+    {
+      "family": "Random forest",
+      "settings": {
+        "derived": true,
+        "trees": 300,
+        "max_features": "all"
+      },
+      "heat_failures_found_random_folds": 0.953,
+      "heat_failures_found_without_hot_period": 0.093
+    },
+    {
+      "family": "Gradient boosting",
+      "settings": {
+        "derived": true,
+        "trees": 100,
+        "depth": 2
+      },
+      "heat_failures_found_random_folds": 0.926,
+      "heat_failures_found_without_hot_period": 0.081
+    }
+  ],
+  "average_precision": {
+    "five measurements": 0.8812,
+    "plus product type": 0.9068,
+    "plus the failure mode columns (leak)": 0.9751
+  },
+  "documented_rules": {
+    "precision": 1.0,
+    "recall": 0.849
+  }
+}

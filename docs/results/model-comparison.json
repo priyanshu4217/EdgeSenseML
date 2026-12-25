@@ -1,0 +1,1179 @@
+[
+  {
+    "family": "Alarm limits",
+    "settings": {
+      "derived": false
+    },
+    "average_precision": 0.2148,
+    "standard_error": 0.0205,
+    "size_kb": 0.5,
+    "thresholds": {
+      "elevated": 1.137877135775558,
+      "high": 2.481657797112311
+    },
+    "at_high": {
+      "precision": 0.234,
+      "recall": 0.277,
+      "f1": 0.254,
+      "accuracy": 0.945
+    },
+    "at_elevated": {
+      "precision": 0.045,
+      "recall": 0.951,
+      "f1": 0.086,
+      "accuracy": 0.318
+    },
+    "bands": {
+      "low": {
+        "share_of_records": 0.2874,
+        "failure_rate": 0.0058
+      },
+      "elevated": {
+        "share_of_records": 0.6726,
+        "failure_rate": 0.0339
+      },
+      "high": {
+        "share_of_records": 0.04,
+        "failure_rate": 0.2341
+      }
+    }
+  },
+  {
+    "family": "Isolation forest",
+    "settings": {
+      "derived": false
+    },
+    "average_precision": 0.1896,
+    "standard_error": 0.0242,
+    "size_kb": 3534.5,
+    "thresholds": {
+      "elevated": 0.4516265520625596,
+      "high": 0.5451713863602704
+    },
+    "at_high": {
+      "precision": 0.144,
+      "recall": 0.362,
+      "f1": 0.206,
+      "accuracy": 0.906
+    },
+    "at_elevated": {
+      "precision": 0.059,
+      "recall": 0.951,
+      "f1": 0.112,
+      "accuracy": 0.488
+    },
+    "bands": {
+      "low": {
+        "share_of_records": 0.4577,
+        "failure_rate": 0.0036
+      },
+      "elevated": {
+        "share_of_records": 0.4574,
+        "failure_rate": 0.0436
+      },
+      "high": {
+        "share_of_records": 0.0849,
+        "failure_rate": 0.1443
+      }
+    }
+  },
+  {
+    "family": "Isolation forest",
+    "settings": {
+      "derived": true
+    },
+    "average_precision": 0.3181,
+    "standard_error": 0.0281,
+    "size_kb": 3356.6,
+    "thresholds": {
+      "elevated": 0.45958586273107366,
+      "high": 0.5638056044064041
+    },
+    "at_high": {
+      "precision": 0.322,
+      "recall": 0.39,
+      "f1": 0.353,
+      "accuracy": 0.952
+    },
+    "at_elevated": {
+      "precision": 0.07,
+      "recall": 0.951,
+      "f1": 0.13,
+      "accuracy": 0.571
+    },
+    "bands": {
+      "low": {
+        "share_of_records": 0.5402,
+        "failure_rate": 0.0031
+      },
+      "elevated": {
+        "share_of_records": 0.4188,
+        "failure_rate": 0.0454
+      },
+      "high": {
+        "share_of_records": 0.041,
+        "failure_rate": 0.3225
+      }
+    }
+  },
+  {
+    "family": "Logistic regression",
+    "settings": {
+      "derived": false,
+      "alpha": 0.1
+    },
+    "average_precision": 0.4586,
+    "standard_error": 0.0204,
+    "size_kb": 1.3,
+    "thresholds": {
+      "elevated": 0.006102403371446578,
+      "high": 0.22637656978657034
+    },
+    "at_high": {
+      "precision": 0.486,
+      "recall": 0.477,
+      "f1": 0.482,
+      "accuracy": 0.965
+    },
+    "at_elevated": {
+      "precision": 0.062,
+      "recall": 0.951,
+      "f1": 0.116,
+      "accuracy": 0.51
+    },
+    "bands": {
+      "low": {
+        "share_of_records": 0.4794,
+        "failure_rate": 0.0035
+      },
+      "elevated": {
+        "share_of_records": 0.4874,
+        "failure_rate": 0.0329
+      },
+      "high": {
+        "share_of_records": 0.0333,
+        "failure_rate": 0.4862
+      }
+    }
+  },
+  {
+    "family": "Logistic regression",
+    "settings": {
+      "derived": false,
+      "alpha": 1
+    },
+    "average_precision": 0.4586,
+    "standard_error": 0.0205,
+    "size_kb": 1.3,
+    "thresholds": {
+      "elevated": 0.006685572777069461,
+      "high": 0.23766816152992046
+    },
+    "at_high": {
+      "precision": 0.509,
+      "recall": 0.456,
+      "f1": 0.481,
+      "accuracy": 0.967
+    },
+    "at_elevated": {
+      "precision": 0.062,
+      "recall": 0.951,
+      "f1": 0.116,
+      "accuracy": 0.51
+    },
+    "bands": {
+      "low": {
+        "share_of_records": 0.4798,
+        "failure_rate": 0.0035
+      },
+      "elevated": {
+        "share_of_records": 0.4899,
+        "failure_rate": 0.0342
+      },
+      "high": {
+        "share_of_records": 0.0304,
+        "failure_rate": 0.5089
+      }
+    }
+  },
+  {
+    "family": "Logistic regression",
+    "settings": {
+      "derived": false,
+      "alpha": 10
+    },
+    "average_precision": 0.4571,
+    "standard_error": 0.0203,
+    "size_kb": 1.3,
+    "thresholds": {
+      "elevated": 0.010413319837822965,
+      "high": 0.16151425217440174
+    },
+    "at_high": {
+      "precision": 0.445,
+      "recall": 0.52,
+      "f1": 0.48,
+      "accuracy": 0.962
+    },
+    "at_elevated": {
+      "precision": 0.06,
+      "recall": 0.951,
+      "f1": 0.113,
+      "accuracy": 0.495
+    },
+    "bands": {
+      "low": {
+        "share_of_records": 0.464,
+        "failure_rate": 0.0036
+      },
+      "elevated": {
+        "share_of_records": 0.4964,
+        "failure_rate": 0.0294
+      },
+      "high": {
+        "share_of_records": 0.0396,
+        "failure_rate": 0.4448
+      }
+    }
+  },
+  {
+    "family": "Logistic regression",
+    "settings": {
+      "derived": true,
+      "alpha": 0.1
+    },
+    "average_precision": 0.4838,
+    "standard_error": 0.0243,
+    "size_kb": 1.4,
+    "thresholds": {
+      "elevated": 0.0070473099193389495,
+      "high": 0.21332994828694582
+    },
+    "at_high": {
+      "precision": 0.474,
+      "recall": 0.507,
+      "f1": 0.49,
+      "accuracy": 0.964
+    },
+    "at_elevated": {
+      "precision": 0.072,
+      "recall": 0.951,
+      "f1": 0.134,
+      "accuracy": 0.583
+    },
+    "bands": {
+      "low": {
+        "share_of_records": 0.5522,
+        "failure_rate": 0.003
+      },
+      "elevated": {
+        "share_of_records": 0.4116,
+        "failure_rate": 0.0365
+      },
+      "high": {
+        "share_of_records": 0.0362,
+        "failure_rate": 0.4741
+      }
+    }
+  },
+  {
+    "family": "Logistic regression",
+    "settings": {
+      "derived": true,
+      "alpha": 1
+    },
+    "average_precision": 0.4908,
+    "standard_error": 0.0235,
+    "size_kb": 1.3,
+    "thresholds": {
+      "elevated": 0.0070812233585491255,
+      "high": 0.23223545054898645
+    },
+    "at_high": {
+      "precision": 0.505,
+      "recall": 0.477,
+      "f1": 0.491,
+      "accuracy": 0.966
+    },
+    "at_elevated": {
+      "precision": 0.066,
+      "recall": 0.951,
+      "f1": 0.123,
+      "accuracy": 0.54
+    },
+    "bands": {
+      "low": {
+        "share_of_records": 0.5093,
+        "failure_rate": 0.0033
+      },
+      "elevated": {
+        "share_of_records": 0.4587,
+        "failure_rate": 0.035
+      },
+      "high": {
+        "share_of_records": 0.032,
+        "failure_rate": 0.5052
+      }
+    }
+  },
+  {
+    "family": "Logistic regression",
+    "settings": {
+      "derived": true,
+      "alpha": 10
+    },
+    "average_precision": 0.4597,
+    "standard_error": 0.0215,
+    "size_kb": 1.3,
+    "thresholds": {
+      "elevated": 0.009273958827153997,
+      "high": 0.18772565908365096
+    },
+    "at_high": {
+      "precision": 0.48,
+      "recall": 0.461,
+      "f1": 0.47,
+      "accuracy": 0.965
+    },
+    "at_elevated": {
+      "precision": 0.059,
+      "recall": 0.951,
+      "f1": 0.111,
+      "accuracy": 0.484
+    },
+    "bands": {
+      "low": {
+        "share_of_records": 0.4537,
+        "failure_rate": 0.0037
+      },
+      "elevated": {
+        "share_of_records": 0.5138,
+        "failure_rate": 0.0323
+      },
+      "high": {
+        "share_of_records": 0.0326,
+        "failure_rate": 0.4795
+      }
+    }
+  },
+  {
+    "family": "Random forest",
+    "settings": {
+      "derived": false,
+      "trees": 50,
+      "max_features": "sqrt"
+    },
+    "average_precision": 0.7765,
+    "standard_error": 0.0204,
+    "size_kb": 1347.9,
+    "thresholds": {
+      "elevated": 0.013333333333333332,
+      "high": 0.37190476190476185
+    },
+    "at_high": {
+      "precision": 0.786,
+      "recall": 0.716,
+      "f1": 0.75,
+      "accuracy": 0.984
+    },
+    "at_elevated": {
+      "precision": 0.18,
+      "recall": 0.952,
+      "f1": 0.303,
+      "accuracy": 0.851
+    },
+    "bands": {
+      "low": {
+        "share_of_records": 0.8208,
+        "failure_rate": 0.002
+      },
+      "elevated": {
+        "share_of_records": 0.1483,
+        "failure_rate": 0.0539
+      },
+      "high": {
+        "share_of_records": 0.0308,
+        "failure_rate": 0.7865
+      }
+    }
+  },
+  {
+    "family": "Random forest",
+    "settings": {
+      "derived": false,
+      "trees": 50,
+      "max_features": "all"
+    },
+    "average_precision": 0.801,
+    "standard_error": 0.0171,
+    "size_kb": 1027.1,
+    "thresholds": {
+      "elevated": 0.0,
+      "high": 0.405
+    },
+    "at_high": {
+      "precision": 0.8,
+      "recall": 0.727,
+      "f1": 0.762,
+      "accuracy": 0.985
+    },
+    "at_elevated": {
+      "precision": 0.034,
+      "recall": 1.0,
+      "f1": 0.066,
+      "accuracy": 0.034
+    },
+    "bands": {
+      "low": {
+        "share_of_records": 0.0,
+        "failure_rate": null
+      },
+      "elevated": {
+        "share_of_records": 0.9692,
+        "failure_rate": 0.0095
+      },
+      "high": {
+        "share_of_records": 0.0308,
+        "failure_rate": 0.7997
+      }
+    }
+  },
+  {
+    "family": "Random forest",
+    "settings": {
+      "derived": false,
+      "trees": 300,
+      "max_features": "sqrt"
+    },
+    "average_precision": 0.7828,
+    "standard_error": 0.0196,
+    "size_kb": 8251.5,
+    "thresholds": {
+      "elevated": 0.019833333333333335,
+      "high": 0.3568174603174603
+    },
+    "at_high": {
+      "precision": 0.783,
+      "recall": 0.72,
+      "f1": 0.75,
+      "accuracy": 0.984
+    },
+    "at_elevated": {
+      "precision": 0.226,
+      "recall": 0.951,
+      "f1": 0.365,
+      "accuracy": 0.888
+    },
+    "bands": {
+      "low": {
+        "share_of_records": 0.8575,
+        "failure_rate": 0.0019
+      },
+      "elevated": {
+        "share_of_records": 0.1113,
+        "failure_rate": 0.0704
+      },
+      "high": {
+        "share_of_records": 0.0311,
+        "failure_rate": 0.7831
+      }
+    }
+  },
+  {
+    "family": "Random forest",
+    "settings": {
+      "derived": false,
+      "trees": 300,
+      "max_features": "all"
+    },
+    "average_precision": 0.8062,
+    "standard_error": 0.0167,
+    "size_kb": 6230.2,
+    "thresholds": {
+      "elevated": 0.008888888888888889,
+      "high": 0.43361111111111117
+    },
+    "at_high": {
+      "precision": 0.822,
+      "recall": 0.704,
+      "f1": 0.758,
+      "accuracy": 0.985
+    },
+    "at_elevated": {
+      "precision": 0.235,
+      "recall": 0.951,
+      "f1": 0.376,
+      "accuracy": 0.893
+    },
+    "bands": {
+      "low": {
+        "share_of_records": 0.8628,
+        "failure_rate": 0.0019
+      },
+      "elevated": {
+        "share_of_records": 0.1082,
+        "failure_rate": 0.0774
+      },
+      "high": {
+        "share_of_records": 0.029,
+        "failure_rate": 0.8218
+      }
+    }
+  },
+  {
+    "family": "Random forest",
+    "settings": {
+      "derived": true,
+      "trees": 50,
+      "max_features": "sqrt"
+    },
+    "average_precision": 0.8776,
+    "standard_error": 0.0155,
+    "size_kb": 984.8,
+    "thresholds": {
+      "elevated": 0.018333333333333333,
+      "high": 0.3943333333333333
+    },
+    "at_high": {
+      "precision": 0.886,
+      "recall": 0.829,
+      "f1": 0.856,
+      "accuracy": 0.991
+    },
+    "at_elevated": {
+      "precision": 0.237,
+      "recall": 0.952,
+      "f1": 0.38,
+      "accuracy": 0.895
+    },
+    "bands": {
+      "low": {
+        "share_of_records": 0.8642,
+        "failure_rate": 0.0019
+      },
+      "elevated": {
+        "share_of_records": 0.1041,
+        "failure_rate": 0.04
+      },
+      "high": {
+        "share_of_records": 0.0317,
+        "failure_rate": 0.8857
+      }
+    }
+  },
+  {
+    "family": "Random forest",
+    "settings": {
+      "derived": true,
+      "trees": 50,
+      "max_features": "all"
+    },
+    "average_precision": 0.8894,
+    "standard_error": 0.0153,
+    "size_kb": 657.2,
+    "thresholds": {
+      "elevated": 0.01,
+      "high": 0.4596666666666666
+    },
+    "at_high": {
+      "precision": 0.906,
+      "recall": 0.817,
+      "f1": 0.859,
+      "accuracy": 0.991
+    },
+    "at_elevated": {
+      "precision": 0.293,
+      "recall": 0.951,
+      "f1": 0.448,
+      "accuracy": 0.92
+    },
+    "bands": {
+      "low": {
+        "share_of_records": 0.89,
+        "failure_rate": 0.0019
+      },
+      "elevated": {
+        "share_of_records": 0.0795,
+        "failure_rate": 0.0571
+      },
+      "high": {
+        "share_of_records": 0.0305,
+        "failure_rate": 0.9059
+      }
+    }
+  },
+  {
+    "family": "Random forest",
+    "settings": {
+      "derived": true,
+      "trees": 300,
+      "max_features": "sqrt"
+    },
+    "average_precision": 0.8843,
+    "standard_error": 0.0158,
+    "size_kb": 6102.8,
+    "thresholds": {
+      "elevated": 0.017222222222222222,
+      "high": 0.40869444444444447
+    },
+    "at_high": {
+      "precision": 0.897,
+      "recall": 0.827,
+      "f1": 0.86,
+      "accuracy": 0.991
+    },
+    "at_elevated": {
+      "precision": 0.239,
+      "recall": 0.951,
+      "f1": 0.382,
+      "accuracy": 0.896
+    },
+    "bands": {
+      "low": {
+        "share_of_records": 0.8654,
+        "failure_rate": 0.0019
+      },
+      "elevated": {
+        "share_of_records": 0.1034,
+        "failure_rate": 0.0407
+      },
+      "high": {
+        "share_of_records": 0.0312,
+        "failure_rate": 0.8972
+      }
+    }
+  },
+  {
+    "family": "Random forest",
+    "settings": {
+      "derived": true,
+      "trees": 300,
+      "max_features": "all"
+    },
+    "average_precision": 0.8931,
+    "standard_error": 0.0146,
+    "size_kb": 3958.0,
+    "thresholds": {
+      "elevated": 0.01,
+      "high": 0.4478333333333332
+    },
+    "at_high": {
+      "precision": 0.904,
+      "recall": 0.822,
+      "f1": 0.861,
+      "accuracy": 0.991
+    },
+    "at_elevated": {
+      "precision": 0.305,
+      "recall": 0.951,
+      "f1": 0.462,
+      "accuracy": 0.925
+    },
+    "bands": {
+      "low": {
+        "share_of_records": 0.8945,
+        "failure_rate": 0.0019
+      },
+      "elevated": {
+        "share_of_records": 0.0747,
+        "failure_rate": 0.0586
+      },
+      "high": {
+        "share_of_records": 0.0308,
+        "failure_rate": 0.9039
+      }
+    }
+  },
+  {
+    "family": "Gradient boosting",
+    "settings": {
+      "derived": false,
+      "trees": 50,
+      "depth": 2
+    },
+    "average_precision": 0.625,
+    "standard_error": 0.0296,
+    "size_kb": 58.4,
+    "thresholds": {
+      "elevated": 0.021696669404354444,
+      "high": 0.16740601072541775
+    },
+    "at_high": {
+      "precision": 0.614,
+      "recall": 0.497,
+      "f1": 0.549,
+      "accuracy": 0.972
+    },
+    "at_elevated": {
+      "precision": 0.159,
+      "recall": 0.951,
+      "f1": 0.273,
+      "accuracy": 0.829
+    },
+    "bands": {
+      "low": {
+        "share_of_records": 0.798,
+        "failure_rate": 0.0021
+      },
+      "elevated": {
+        "share_of_records": 0.1745,
+        "failure_rate": 0.0881
+      },
+      "high": {
+        "share_of_records": 0.0274,
+        "failure_rate": 0.614
+      }
+    }
+  },
+  {
+    "family": "Gradient boosting",
+    "settings": {
+      "derived": false,
+      "trees": 50,
+      "depth": 3
+    },
+    "average_precision": 0.7219,
+    "standard_error": 0.0261,
+    "size_kb": 98.9,
+    "thresholds": {
+      "elevated": 0.020565430462347843,
+      "high": 0.21845603191207716
+    },
+    "at_high": {
+      "precision": 0.704,
+      "recall": 0.624,
+      "f1": 0.661,
+      "accuracy": 0.978
+    },
+    "at_elevated": {
+      "precision": 0.165,
+      "recall": 0.951,
+      "f1": 0.282,
+      "accuracy": 0.836
+    },
+    "bands": {
+      "low": {
+        "share_of_records": 0.8053,
+        "failure_rate": 0.0021
+      },
+      "elevated": {
+        "share_of_records": 0.1648,
+        "failure_rate": 0.0673
+      },
+      "high": {
+        "share_of_records": 0.03,
+        "failure_rate": 0.7042
+      }
+    }
+  },
+  {
+    "family": "Gradient boosting",
+    "settings": {
+      "derived": false,
+      "trees": 100,
+      "depth": 2
+    },
+    "average_precision": 0.6639,
+    "standard_error": 0.0286,
+    "size_kb": 109.4,
+    "thresholds": {
+      "elevated": 0.02020637017855604,
+      "high": 0.18716774906152667
+    },
+    "at_high": {
+      "precision": 0.576,
+      "recall": 0.625,
+      "f1": 0.599,
+      "accuracy": 0.972
+    },
+    "at_elevated": {
+      "precision": 0.17,
+      "recall": 0.951,
+      "f1": 0.288,
+      "accuracy": 0.841
+    },
+    "bands": {
+      "low": {
+        "share_of_records": 0.81,
+        "failure_rate": 0.0021
+      },
+      "elevated": {
+        "share_of_records": 0.1532,
+        "failure_rate": 0.0721
+      },
+      "high": {
+        "share_of_records": 0.0367,
+        "failure_rate": 0.576
+      }
+    }
+  },
+  {
+    "family": "Gradient boosting",
+    "settings": {
+      "derived": false,
+      "trees": 100,
+      "depth": 3
+    },
+    "average_precision": 0.7535,
+    "standard_error": 0.0218,
+    "size_kb": 188.8,
+    "thresholds": {
+      "elevated": 0.017653300177581883,
+      "high": 0.22113506220195286
+    },
+    "at_high": {
+      "precision": 0.685,
+      "recall": 0.727,
+      "f1": 0.705,
+      "accuracy": 0.979
+    },
+    "at_elevated": {
+      "precision": 0.216,
+      "recall": 0.951,
+      "f1": 0.352,
+      "accuracy": 0.881
+    },
+    "bands": {
+      "low": {
+        "share_of_records": 0.8508,
+        "failure_rate": 0.002
+      },
+      "elevated": {
+        "share_of_records": 0.1132,
+        "failure_rate": 0.067
+      },
+      "high": {
+        "share_of_records": 0.036,
+        "failure_rate": 0.6848
+      }
+    }
+  },
+  {
+    "family": "Gradient boosting",
+    "settings": {
+      "derived": false,
+      "trees": 200,
+      "depth": 2
+    },
+    "average_precision": 0.7128,
+    "standard_error": 0.0249,
+    "size_kb": 210.4,
+    "thresholds": {
+      "elevated": 0.016290749785324115,
+      "high": 0.23712905385747782
+    },
+    "at_high": {
+      "precision": 0.633,
+      "recall": 0.68,
+      "f1": 0.656,
+      "accuracy": 0.976
+    },
+    "at_elevated": {
+      "precision": 0.174,
+      "recall": 0.951,
+      "f1": 0.295,
+      "accuracy": 0.846
+    },
+    "bands": {
+      "low": {
+        "share_of_records": 0.8154,
+        "failure_rate": 0.002
+      },
+      "elevated": {
+        "share_of_records": 0.1482,
+        "failure_rate": 0.0619
+      },
+      "high": {
+        "share_of_records": 0.0364,
+        "failure_rate": 0.6327
+      }
+    }
+  },
+  {
+    "family": "Gradient boosting",
+    "settings": {
+      "derived": false,
+      "trees": 200,
+      "depth": 3
+    },
+    "average_precision": 0.7707,
+    "standard_error": 0.0194,
+    "size_kb": 364.3,
+    "thresholds": {
+      "elevated": 0.014730096471460183,
+      "high": 0.32899345471099795
+    },
+    "at_high": {
+      "precision": 0.783,
+      "recall": 0.692,
+      "f1": 0.735,
+      "accuracy": 0.983
+    },
+    "at_elevated": {
+      "precision": 0.243,
+      "recall": 0.951,
+      "f1": 0.387,
+      "accuracy": 0.898
+    },
+    "bands": {
+      "low": {
+        "share_of_records": 0.8672,
+        "failure_rate": 0.0019
+      },
+      "elevated": {
+        "share_of_records": 0.1028,
+        "failure_rate": 0.0851
+      },
+      "high": {
+        "share_of_records": 0.03,
+        "failure_rate": 0.783
+      }
+    }
+  },
+  {
+    "family": "Gradient boosting",
+    "settings": {
+      "derived": true,
+      "trees": 50,
+      "depth": 2
+    },
+    "average_precision": 0.8454,
+    "standard_error": 0.0185,
+    "size_kb": 59.8,
+    "thresholds": {
+      "elevated": 0.018532826965615343,
+      "high": 0.25318627572305086
+    },
+    "at_high": {
+      "precision": 0.91,
+      "recall": 0.818,
+      "f1": 0.861,
+      "accuracy": 0.991
+    },
+    "at_elevated": {
+      "precision": 0.164,
+      "recall": 0.956,
+      "f1": 0.28,
+      "accuracy": 0.834
+    },
+    "bands": {
+      "low": {
+        "share_of_records": 0.8027,
+        "failure_rate": 0.0019
+      },
+      "elevated": {
+        "share_of_records": 0.1669,
+        "failure_rate": 0.028
+      },
+      "high": {
+        "share_of_records": 0.0305,
+        "failure_rate": 0.9097
+      }
+    }
+  },
+  {
+    "family": "Gradient boosting",
+    "settings": {
+      "derived": true,
+      "trees": 50,
+      "depth": 3
+    },
+    "average_precision": 0.8683,
+    "standard_error": 0.0182,
+    "size_kb": 98.6,
+    "thresholds": {
+      "elevated": 0.02250366741510932,
+      "high": 0.49930446382345184
+    },
+    "at_high": {
+      "precision": 0.942,
+      "recall": 0.792,
+      "f1": 0.86,
+      "accuracy": 0.991
+    },
+    "at_elevated": {
+      "precision": 0.278,
+      "recall": 0.951,
+      "f1": 0.431,
+      "accuracy": 0.915
+    },
+    "bands": {
+      "low": {
+        "share_of_records": 0.8843,
+        "failure_rate": 0.0019
+      },
+      "elevated": {
+        "share_of_records": 0.0872,
+        "failure_rate": 0.0616
+      },
+      "high": {
+        "share_of_records": 0.0285,
+        "failure_rate": 0.9415
+      }
+    }
+  },
+  {
+    "family": "Gradient boosting",
+    "settings": {
+      "derived": true,
+      "trees": 100,
+      "depth": 2
+    },
+    "average_precision": 0.8812,
+    "standard_error": 0.0163,
+    "size_kb": 112.0,
+    "thresholds": {
+      "elevated": 0.024100304791612306,
+      "high": 0.4969866380958292
+    },
+    "at_high": {
+      "precision": 0.93,
+      "recall": 0.806,
+      "f1": 0.864,
+      "accuracy": 0.991
+    },
+    "at_elevated": {
+      "precision": 0.368,
+      "recall": 0.957,
+      "f1": 0.531,
+      "accuracy": 0.943
+    },
+    "bands": {
+      "low": {
+        "share_of_records": 0.9119,
+        "failure_rate": 0.0016
+      },
+      "elevated": {
+        "share_of_records": 0.0588,
+        "failure_rate": 0.0872
+      },
+      "high": {
+        "share_of_records": 0.0293,
+        "failure_rate": 0.9304
+      }
+    }
+  },
+  {
+    "family": "Gradient boosting",
+    "settings": {
+      "derived": true,
+      "trees": 100,
+      "depth": 3
+    },
+    "average_precision": 0.8868,
+    "standard_error": 0.0174,
+    "size_kb": 189.8,
+    "thresholds": {
+      "elevated": 0.026348542333347203,
+      "high": 0.49848507929906205
+    },
+    "at_high": {
+      "precision": 0.924,
+      "recall": 0.807,
+      "f1": 0.861,
+      "accuracy": 0.991
+    },
+    "at_elevated": {
+      "precision": 0.409,
+      "recall": 0.951,
+      "f1": 0.572,
+      "accuracy": 0.952
+    },
+    "bands": {
+      "low": {
+        "share_of_records": 0.9212,
+        "failure_rate": 0.0018
+      },
+      "elevated": {
+        "share_of_records": 0.0492,
+        "failure_rate": 0.0991
+      },
+      "high": {
+        "share_of_records": 0.0296,
+        "failure_rate": 0.9239
+      }
+    }
+  },
+  {
+    "family": "Gradient boosting",
+    "settings": {
+      "derived": true,
+      "trees": 200,
+      "depth": 2
+    },
+    "average_precision": 0.8869,
+    "standard_error": 0.0146,
+    "size_kb": 216.3,
+    "thresholds": {
+      "elevated": 0.028142820639821493,
+      "high": 0.4281759694514813
+    },
+    "at_high": {
+      "precision": 0.907,
+      "recall": 0.818,
+      "f1": 0.86,
+      "accuracy": 0.991
+    },
+    "at_elevated": {
+      "precision": 0.409,
+      "recall": 0.951,
+      "f1": 0.572,
+      "accuracy": 0.952
+    },
+    "bands": {
+      "low": {
+        "share_of_records": 0.9213,
+        "failure_rate": 0.0018
+      },
+      "elevated": {
+        "share_of_records": 0.0481,
+        "failure_rate": 0.0935
+      },
+      "high": {
+        "share_of_records": 0.0305,
+        "failure_rate": 0.9072
+      }
+    }
+  },
+  {
+    "family": "Gradient boosting",
+    "settings": {
+      "derived": true,
+      "trees": 200,
+      "depth": 3
+    },
+    "average_precision": 0.8816,
+    "standard_error": 0.0183,
+    "size_kb": 370.3,
+    "thresholds": {
+      "elevated": 0.019044309144112512,
+      "high": 0.41705029067303073
+    },
+    "at_high": {
+      "precision": 0.889,
+      "recall": 0.818,
+      "f1": 0.852,
+      "accuracy": 0.99
+    },
+    "at_elevated": {
+      "precision": 0.4,
+      "recall": 0.951,
+      "f1": 0.563,
+      "accuracy": 0.95
+    },
+    "bands": {
+      "low": {
+        "share_of_records": 0.9195,
+        "failure_rate": 0.0018
+      },
+      "elevated": {
+        "share_of_records": 0.0493,
+        "failure_rate": 0.0912
+      },
+      "high": {
+        "share_of_records": 0.0312,
+        "failure_rate": 0.889
+      }
+    }
+  }
+]
