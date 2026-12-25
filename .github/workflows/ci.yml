@@ -1,0 +1,33 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  dashboard:
+    runs-on: ubuntu-24.04
+    defaults: { run: { working-directory: dashboard } }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, cache: npm, cache-dependency-path: dashboard/package-lock.json }
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+
+  app:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker compose run --rm --build test
+      # The whole app from a clean state. The simulator ends with an error if a reading is not accepted.
+      - run: docker compose up -d --build --wait
+      - run: docker compose run --rm --build simulator --interval 0 --readings 80
+      - run: curl --fail --silent -F "file=@dashboard/public/example.csv" http://localhost:8092/api/predictions/file
+      - if: failure()
+        run: docker compose logs --tail=100

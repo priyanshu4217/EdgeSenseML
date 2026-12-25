@@ -1,0 +1,272 @@
+{
+  "setup": {
+    "runs": 5,
+    "readings_per_run": 500,
+    "cpu_max": "100000 100000",
+    "python": "3.14.11",
+    "scikit-learn": "1.10.0",
+    "machine": "x86_64"
+  },
+  "python_alone_mb": 8.8,
+  "models": [
+    {
+      "family": "Alarm limits",
+      "settings": {
+        "derived": false
+      },
+      "chosen": false,
+      "average_precision": 0.2148,
+      "size_kb": 0.5,
+      "load_ms": {
+        "median": 0.1293,
+        "lowest": 0.1241,
+        "highest": 0.1808
+      },
+      "one_reading_ms": {
+        "median": 0.4615,
+        "lowest": 0.4534,
+        "highest": 0.4854
+      },
+      "one_reading_p99_ms": {
+        "median": 0.8982,
+        "lowest": 0.7111,
+        "highest": 1.8425
+      },
+      "model_only_ms": {
+        "median": 0.0049,
+        "lowest": 0.0048,
+        "highest": 0.005
+      },
+      "many_readings_ms_each": {
+        "median": 0.0006,
+        "lowest": 0.0006,
+        "highest": 0.0007
+      },
+      "libraries_mb": {
+        "median": 196.6992,
+        "lowest": 196.2031,
+        "highest": 197.0508
+      },
+      "model_mb": {
+        "median": 0.0,
+        "lowest": 0.0,
+        "highest": 0.0
+      },
+      "peak_mb": {
+        "median": 196.8242,
+        "lowest": 196.3281,
+        "highest": 197.1133
+      }
+    },
+    {
+      "family": "Isolation forest",
+      "settings": {
+        "derived": true
+      },
+      "chosen": false,
+      "average_precision": 0.3181,
+      "size_kb": 3356.6,
+      "load_ms": {
+        "median": 10.3645,
+        "lowest": 9.4979,
+        "highest": 18.9963
+      },
+      "one_reading_ms": {
+        "median": 15.2841,
+        "lowest": 14.9961,
+        "highest": 15.5525
+      },
+      "one_reading_p99_ms": {
+        "median": 26.4139,
+        "lowest": 25.978,
+        "highest": 27.5129
+      },
+      "model_only_ms": {
+        "median": 14.4597,
+        "lowest": 14.2281,
+        "highest": 14.7223
+      },
+      "many_readings_ms_each": {
+        "median": 0.0344,
+        "lowest": 0.0321,
+        "highest": 0.0491
+      },
+      "libraries_mb": {
+        "median": 196.8633,
+        "lowest": 196.5586,
+        "highest": 197.1641
+      },
+      "model_mb": {
+        "median": 5.4805,
+        "lowest": 5.4219,
+        "highest": 5.5938
+      },
+      "peak_mb": {
+        "median": 205.3633,
+        "lowest": 205.1602,
+        "highest": 205.793
+      },
+      "trees": 200,
+      "leaves": 14023,
+      "splits": 13823
+    },
+    {
+      "family": "Logistic regression",
+      "settings": {
+        "derived": true,
+        "alpha": 1
+      },
+      "chosen": false,
+      "average_precision": 0.4908,
+      "size_kb": 1.3,
+      "load_ms": {
+        "median": 0.1841,
+        "lowest": 0.1691,
+        "highest": 0.2417
+      },
+      "one_reading_ms": {
+        "median": 0.8937,
+        "lowest": 0.8382,
+        "highest": 0.9937
+      },
+      "one_reading_p99_ms": {
+        "median": 1.6888,
+        "lowest": 1.2007,
+        "highest": 2.4054
+      },
+      "model_only_ms": {
+        "median": 0.122,
+        "lowest": 0.1169,
+        "highest": 0.1259
+      },
+      "many_readings_ms_each": {
+        "median": 0.0018,
+        "lowest": 0.0017,
+        "highest": 0.0023
+      },
+      "libraries_mb": {
+        "median": 196.7539,
+        "lowest": 196.3555,
+        "highest": 197.4219
+      },
+      "model_mb": {
+        "median": 0.0,
+        "lowest": 0.0,
+        "highest": 0.0
+      },
+      "peak_mb": {
+        "median": 196.9336,
+        "lowest": 196.5898,
+        "highest": 197.6562
+      }
+    },
+    {
+      "family": "Random forest",
+      "settings": {
+        "derived": true,
+        "trees": 300,
+        "max_features": "all"
+      },
+      "chosen": false,
+      "average_precision": 0.8931,
+      "size_kb": 3958.0,
+      "load_ms": {
+        "median": 14.8178,
+        "lowest": 12.9465,
+        "highest": 40.1175
+      },
+      "one_reading_ms": {
+        "median": 21.3808,
+        "lowest": 20.4064,
+        "highest": 22.5261
+      },
+      "one_reading_p99_ms": {
+        "median": 42.41,
+        "lowest": 37.8812,
+        "highest": 58.943
+      },
+      "model_only_ms": {
+        "median": 19.7764,
+        "lowest": 19.7539,
+        "highest": 21.6488
+      },
+      "many_readings_ms_each": {
+        "median": 0.0447,
+        "lowest": 0.0419,
+        "highest": 0.0485
+      },
+      "libraries_mb": {
+        "median": 196.9688,
+        "lowest": 196.418,
+        "highest": 197.4766
+      },
+      "model_mb": {
+        "median": 7.4375,
+        "lowest": 7.3867,
+        "highest": 7.4883
+      },
+      "peak_mb": {
+        "median": 208.0938,
+        "lowest": 207.6328,
+        "highest": 208.6289
+      },
+      "trees": 300,
+      "leaves": 17722,
+      "splits": 17422
+    },
+    {
+      "family": "Gradient boosting",
+      "settings": {
+        "derived": true,
+        "trees": 100,
+        "depth": 2
+      },
+      "chosen": true,
+      "average_precision": 0.8812,
+      "size_kb": 112.0,
+      "load_ms": {
+        "median": 2.5558,
+        "lowest": 2.4222,
+        "highest": 3.5857
+      },
+      "one_reading_ms": {
+        "median": 0.8746,
+        "lowest": 0.8372,
+        "highest": 0.9107
+      },
+      "one_reading_p99_ms": {
+        "median": 1.5185,
+        "lowest": 1.2214,
+        "highest": 2.0598
+      },
+      "model_only_ms": {
+        "median": 0.2756,
+        "lowest": 0.2586,
+        "highest": 0.3506
+      },
+      "many_readings_ms_each": {
+        "median": 0.0021,
+        "lowest": 0.0019,
+        "highest": 0.0023
+      },
+      "libraries_mb": {
+        "median": 196.8047,
+        "lowest": 196.3438,
+        "highest": 196.8984
+      },
+      "model_mb": {
+        "median": 0.1914,
+        "lowest": 0.1328,
+        "highest": 0.1953
+      },
+      "peak_mb": {
+        "median": 197.1094,
+        "lowest": 196.5859,
+        "highest": 197.2031
+      },
+      "trees": 100,
+      "leaves": 400,
+      "splits": 300
+    }
+  ]
+}
